@@ -13,7 +13,7 @@ gems:
     revision: b46d1ea6fadda20aecd093066ad37ca58671a7b5
   picoruby-phomemo-thermal-printer:
     source: https://github.com/minishibakobo/picoruby-phomemo-thermal-printer.git
-    revision: "0cffb0f8a4e4fdb1a827c307c0b4e71c89da88ed"
+    revision: "8878353f166ad1929e7b1d492e8c59c84f2f3496"
   picoruby-picotest-parallel:
     source: https://github.com/minishibakobo/picoruby-picotest-parallel.git
     revision: "1c6eef44f87a1f57b16b15043717454751b6a3d1"
