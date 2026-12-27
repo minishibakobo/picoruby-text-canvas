@@ -1,3 +1,6 @@
+require "text_canvas"
+require "phomemo_thermal_printer"
+
 class TextCanvasTest < Picotest::Test
   def blocks(canvas)
     out = []
@@ -18,6 +21,23 @@ class TextCanvasTest < Picotest::Test
     list = blocks(TextCanvas.new(["A", "B", "C"], band_lines: 2))
     assert_equal [32, 16], [list[0][0], list[1][0]]
     assert_equal 48 * 16, list[1][1].bytesize
+    assert_equal 2 * 16, blocks(TextCanvas.new(["A", "B", "C"], width: 16, band_lines: 2))[1][1].bytesize
+  end
+
+  def test_a_band_is_its_lines_one_below_the_other
+    lines = ["HI", "LO"]
+    single = blocks(TextCanvas.new(lines))
+    band = TextCanvas.new(lines, band_lines: 2).next_block
+    assert_equal single[0][1] + single[1][1], band[1]
+  end
+
+  def test_the_top_bit_of_the_first_byte_is_the_left_edge
+    bytes = TextCanvas.new(["L"], width: 16).next_block[1]
+    assert_equal 2 * 16, bytes.bytesize
+    stem = 0b01000000
+    foot = 0b01111110
+    assert_equal [stem, 0], [bytes.getbyte(4 * 2), bytes.getbyte(4 * 2 + 1)]
+    assert_equal [foot, 0], [bytes.getbyte(11 * 2), bytes.getbyte(11 * 2 + 1)]
   end
 
   def test_empty_line_has_no_ink
