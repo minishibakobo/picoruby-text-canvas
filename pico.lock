@@ -10,7 +10,7 @@ wasm:
 gems:
   picorake:
     source: https://github.com/minishibakobo/picorake.git
-    revision: b46d1ea6fadda20aecd093066ad37ca58671a7b5
+    revision: f8a142bba78f5f68221b92ff7d52ffc52336d3d1
   picoruby-phomemo-thermal-printer:
     source: https://github.com/minishibakobo/picoruby-phomemo-thermal-printer.git
     revision: "8878353f166ad1929e7b1d492e8c59c84f2f3496"
