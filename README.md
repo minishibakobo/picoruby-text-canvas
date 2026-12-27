@@ -23,7 +23,7 @@ ASCII（0x20 から 0x7e）だけを描けます。`next_block` は、描いた�
 
 ## Phomemo T02 に印字する
 
-`next_block` を持つオブジェクトは、[picoruby-phomemo-thermal-printer](https://github.com/bash0C7/picoruby-phomemo-thermal-printer) の `Job` にそのまま渡せます。
+`next_block` を持つオブジェクトは、[picoruby-phomemo-thermal-printer](https://github.com/minishibakobo/picoruby-phomemo-thermal-printer) の `Job` にそのまま渡せます。
 
 ```ruby
 job = PhomemoThermalPrinter::Job.new(TextCanvas.new(lines), density: 4, feed: 3)
@@ -40,7 +40,13 @@ conf.gem gemdir: "/path/to/picoruby-text-canvas"
 
 ## テスト
 
-picoruby の host VM（`picoruby-vram`、`picoruby-bdffont`、`picoruby-terminus` を含む）と `picoruby-picotest` で `test/` を実行します。
+この repo は [`pico`](https://github.com/minishibakobo/picoruby-selfhost) の project です。
+
+```console
+picorake test   # または rake test
+```
+
+`build_config/host.rb` が、PicoRuby の標準の構成に `picoruby-vram` と、`next_block` を受け取る側の `picoruby-phomemo-thermal-printer` を足します。VM は `.pico/` に作り、初回だけ数分かかります。build には CRuby と C コンパイラと OpenSSL が要ります。版は `pico.yml` と `pico.lock` と `build_config/host.rb` にあります。
 
 ## ライセンス
 
