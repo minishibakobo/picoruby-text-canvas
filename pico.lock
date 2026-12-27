@@ -16,4 +16,4 @@ gems:
     revision: "8878353f166ad1929e7b1d492e8c59c84f2f3496"
   picoruby-picotest-parallel:
     source: https://github.com/minishibakobo/picoruby-picotest-parallel.git
-    revision: "1c6eef44f87a1f57b16b15043717454751b6a3d1"
+    revision: e97d993c6eeddac7a331f94a6a1be81803bca3a1
